@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#F8FAFC"/>
+  <path d="M0 72H640M0 144H640M0 216H640M0 288H640M128 0V360M256 0V360M384 0V360M512 0V360" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="36" y="28" width="568" height="304" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Top Window Chrome -->
+  <path d="M36 42C36 34.268 42.268 28 50 28H590C597.732 28 604 34.268 604 42V66H36V42Z" fill="#F8FAFC"/>
+  <line x1="36" y1="66" x2="604" y2="66" stroke="#E2E8F0" stroke-width="1.2"/>
+  <circle cx="58" cy="47" r="4.5" fill="#CBD5E1"/>
+  <circle cx="74" cy="47" r="4.5" fill="#CBD5E1"/>
+  <circle cx="90" cy="47" r="4.5" fill="#CBD5E1"/>
+  <rect x="112" y="39" width="128" height="16" rx="4" fill="#EFF6FF"/>
+  <text x="122" y="51" fill="#2563EB" font-family="monospace" font-size="10" font-weight="600">ModelLab AI · Pipeline</text>
+  <!-- Pipeline Nodes -->
+  <rect x="64" y="94" width="140" height="70" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="80" y="120" fill="#64748B" font-family="monospace" font-size="10">01. DATASET</text>
+  <text x="80" y="142" fill="#0F172A" font-family="Inter, sans-serif" font-size="13" font-weight="600">CSV / Image Upload</text>
+  <line x1="204" y1="129" x2="244" y2="129" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="244,124 254,129 244,134" fill="#2563EB"/>
+  <rect x="256" y="94" width="140" height="70" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="272" y="120" fill="#2563EB" font-family="monospace" font-size="10">02. TRAIN ENGINE</text>
+  <text x="272" y="142" fill="#0F172A" font-family="Inter, sans-serif" font-size="13" font-weight="600">ML · CNN · RNN</text>
+  <line x1="396" y1="129" x2="436" y2="129" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="436,124 446,129 436,134" fill="#2563EB"/>
+  <rect x="448" y="94" width="128" height="70" rx="10" fill="#0F172A"/>
+  <text x="464" y="120" fill="#94A3B8" font-family="monospace" font-size="10">03. INFERENCE</text>
+  <text x="464" y="142" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">Predictions API</text>
+  <!-- Loss / Accuracy Curve Panel -->
+  <rect x="64" y="186" width="512" height="120" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="82" y="210" fill="#64748B" font-family="monospace" font-size="10">VALIDATION ACCURACY &amp; LOSS CONVERGENCE</text>
+  <path d="M84 282C140 278 190 246 250 232C320 216 410 208 550 204" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M84 222C140 236 200 264 270 274C350 284 440 288 550 290" stroke="#0F172A" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+</svg>

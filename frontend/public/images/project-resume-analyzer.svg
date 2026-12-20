@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#F8FAFC"/>
+  <path d="M0 72H640M0 144H640M0 216H640M0 288H640M128 0V360M256 0V360M384 0V360M512 0V360" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="36" y="28" width="568" height="304" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M36 42C36 34.268 42.268 28 50 28H590C597.732 28 604 34.268 604 42V66H36V42Z" fill="#F8FAFC"/>
+  <line x1="36" y1="66" x2="604" y2="66" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="56" y="39" width="180" height="16" rx="4" fill="#EFF6FF"/>
+  <text x="66" y="51" fill="#2563EB" font-family="monospace" font-size="10" font-weight="600">Resume Analyzer · Matcher</text>
+  <!-- Left Resume Document Card -->
+  <rect x="64" y="92" width="212" height="214" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="82" y="112" width="90" height="10" rx="3" fill="#0F172A"/>
+  <rect x="82" y="130" width="140" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="82" y="144" width="170" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="82" y="168" width="66" height="20" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="95" y="182" fill="#2563EB" font-family="monospace" font-size="10">Python</text>
+  <rect x="156" y="168" width="68" height="20" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="167" y="182" fill="#2563EB" font-family="monospace" font-size="10">FastAPI</text>
+  <rect x="82" y="198" width="84" height="20" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="94" y="212" fill="#2563EB" font-family="monospace" font-size="10">TensorFlow</text>
+  <rect x="82" y="236" width="170" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="82" y="250" width="150" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="82" y="264" width="120" height="6" rx="3" fill="#E2E8F0"/>
+  <!-- Connector -->
+  <line x1="276" y1="199" x2="316" y2="199" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="316,194 326,199 316,204" fill="#2563EB"/>
+  <!-- Right Match Score Card -->
+  <rect x="330" y="92" width="246" height="214" rx="10" fill="#0F172A"/>
+  <text x="352" y="122" fill="#94A3B8" font-family="monospace" font-size="10">ROLE ALIGNMENT SCORE</text>
+  <text x="352" y="164" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="36" font-weight="700">92%</text>
+  <text x="434" y="160" fill="#38BDF8" font-family="monospace" font-size="11">Strong Match</text>
+  <rect x="352" y="186" width="202" height="8" rx="4" fill="#1E293B"/>
+  <rect x="352" y="186" width="184" height="8" rx="4" fill="#2563EB"/>
+  <text x="352" y="224" fill="#CBD5E1" font-family="monospace" font-size="10">TF-IDF + Cosine Similarity</text>
+  <text x="352" y="246" fill="#CBD5E1" font-family="monospace" font-size="10">Skill Gap Detection: Ready</text>
+  <rect x="352" y="266" width="144" height="22" rx="6" fill="#1E293B"/>
+  <text x="366" y="281" fill="#93C5FD" font-family="monospace" font-size="10">AI / ML Engineer Role</text>
+</svg>

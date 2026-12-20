@@ -1,0 +1,25 @@
+# Root gitignore
+.env
+.env.local
+.env.*.local
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite
+*.sqlite3
+*.log
+uploads/
+backend/uploads/
+backend/portfolio.db
+.pytest_cache/
+# All environment files
+.env.*
+!.env.example
+
+# SQLite database files
+*.sqlite*

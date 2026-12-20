@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F8FAFC"/>
+  <path d="M0 80H400M0 160H400M0 240H400M0 320H400M80 0V400M160 0V400M240 0V400M320 0V400" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="32" y="32" width="336" height="336" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Subtle neural network nodes in background -->
+  <g stroke="#CBD5E1" stroke-width="1.2">
+    <line x1="88" y1="108" x2="152" y2="156"/>
+    <line x1="88" y1="184" x2="152" y2="156"/>
+    <line x1="312" y1="108" x2="248" y2="156"/>
+    <line x1="312" y1="184" x2="248" y2="156"/>
+  </g>
+  <circle cx="88" cy="108" r="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="88" cy="184" r="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="312" cy="108" r="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="312" cy="184" r="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <!-- Stylized professional engineer silhouette -->
+  <circle cx="200" cy="152" r="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="200" cy="144" r="22" fill="#0F172A"/>
+  <path d="M132 292C132 246 162 218 200 218C238 218 268 246 268 292" fill="#0F172A"/>
+  <path d="M174 222L200 250L226 222" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Terminal badge -->
+  <rect x="114" y="310" width="172" height="32" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <circle cx="132" cy="326" r="4" fill="#10B981"/>
+  <text x="146" y="330" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Gajula Bhuvaneshwar</text>
+</svg>
