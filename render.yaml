@@ -1,22 +1,20 @@
+
 services:
   - type: web
     name: gajula-bhuvaneshwar-portfolio-api
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
     healthCheckPath: /api/health
-    disk:
-      name: portfolio-storage
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: ENVIRONMENT
         value: production
       - key: DATABASE_URL
-        value: sqlite:////var/data/portfolio.db
+        value: sqlite:////tmp/portfolio.db
       - key: UPLOAD_DIR
-        value: /var/data/uploads
+        value: /tmp/uploads
       - key: COOKIE_SECURE
         value: "true"
       - key: COOKIE_SAMESITE
