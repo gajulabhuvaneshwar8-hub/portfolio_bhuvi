@@ -1,15 +1,29 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute('content', theme);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <title>Gajula Bhuvaneshwar — Aspiring AI/ML Engineer</title>
     <meta
       name="description"
       content="Portfolio of Gajula Bhuvaneshwar, Computer Science Engineering student and Aspiring AI/ML Engineer building Machine Learning, Deep Learning, FastAPI, and React applications."
     />
     <meta name="author" content="Gajula Bhuvaneshwar" />
-    <meta name="theme-color" content="#2563EB" />
+    <meta name="theme-color" content="#050816" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -36,7 +50,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#2563EB]/15 selection:text-[#1D4ED8]">
+  <body class="bg-[#F8FAFC] text-[#0F172A] antialiased transition-colors duration-200 selection:bg-[#2563EB]/20 selection:text-[#1D4ED8] dark:bg-[#050816] dark:text-[#F8FAFC] dark:selection:bg-cyan-400/20 dark:selection:text-cyan-200">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

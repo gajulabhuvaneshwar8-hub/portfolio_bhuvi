@@ -8,12 +8,15 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Moon,
+  Sun,
   Terminal,
   UserCog,
   Wrench,
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../components/ToastContainer';
 
 const SIDEBAR_LINKS = [
@@ -27,6 +30,7 @@ const SIDEBAR_LINKS = [
 
 export default function AdminLayout() {
   const { admin, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -59,8 +63,8 @@ export default function AdminLayout() {
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                 isActive
-                  ? 'bg-[#EFF6FF] text-[#2563EB]'
-                  : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                  ? 'bg-[#EFF6FF] text-[#2563EB] dark:bg-cyan-500/15 dark:text-cyan-300'
+                  : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
               }`
             }
           >
@@ -73,35 +77,51 @@ export default function AdminLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] lg:flex">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] transition-colors dark:bg-[#050816] dark:text-slate-100 lg:flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#E2E8F0] bg-white lg:flex">
-        <div className="flex h-16 items-center gap-2.5 border-b border-[#E2E8F0] px-5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] text-[#2563EB]">
-            <Terminal className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#0F172A]">Portfolio Admin</p>
-            <p className="truncate text-[11px] text-[#64748B]">{admin?.email}</p>
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#E2E8F0] bg-white dark:border-slate-800/80 dark:bg-[#090E1A] lg:flex">
+        <div className="flex h-16 items-center justify-between gap-2 border-b border-[#E2E8F0] px-4 dark:border-slate-800/80">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] text-[#2563EB] dark:border-cyan-400/30 dark:bg-cyan-500/10 dark:text-cyan-300">
+              <Terminal className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-[#0F172A] dark:text-white">
+                Portfolio Admin
+              </p>
+              <p className="truncate text-[11px] text-[#64748B] dark:text-slate-400">
+                {admin?.email}
+              </p>
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-pressed={isDark}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] transition hover:border-blue-300 dark:border-slate-700/80 dark:bg-slate-900 dark:text-cyan-300"
+          >
+            {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+          </button>
         </div>
 
         {renderNavLinks(undefined)}
 
-        <div className="space-y-2 border-t border-[#E2E8F0] p-3">
+        <div className="space-y-2 border-t border-[#E2E8F0] p-3 dark:border-slate-800/80">
           <Link
             to="/"
-            className="flex items-center justify-between rounded-lg border border-[#E2E8F0] px-3 py-2 text-xs font-medium text-[#0F172A] transition hover:bg-[#F8FAFC]"
+            className="flex items-center justify-between rounded-lg border border-[#E2E8F0] px-3 py-2 text-xs font-medium text-[#0F172A] transition hover:bg-[#F8FAFC] dark:border-slate-700/80 dark:text-slate-200 dark:hover:bg-slate-800/70"
           >
             <span>View Public Portfolio</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[#64748B]" aria-hidden="true" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#64748B] dark:text-slate-400" aria-hidden="true" />
           </Link>
 
           <button
             type="button"
             disabled={loggingOut}
             onClick={handleLogout}
-            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-60 dark:text-rose-400 dark:hover:bg-rose-500/10"
           >
             <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{loggingOut ? 'Signing out…' : 'Logout'}</span>
@@ -110,34 +130,47 @@ export default function AdminLayout() {
       </aside>
 
       {/* Mobile Header */}
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E2E8F0] bg-white px-4 lg:hidden">
+      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E2E8F0] bg-white px-4 dark:border-slate-800/80 dark:bg-[#090E1A] lg:hidden">
         <div className="flex items-center gap-2">
-          <Terminal className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
-          <span className="text-sm font-semibold text-[#0F172A]">Portfolio Admin</span>
+          <Terminal className="h-4 w-4 text-[#2563EB] dark:text-cyan-400" aria-hidden="true" />
+          <span className="text-sm font-semibold text-[#0F172A] dark:text-white">
+            Portfolio Admin
+          </span>
         </div>
-        <button
-          type="button"
-          onClick={() => setSidebarOpen((prev) => !prev)}
-          aria-expanded={sidebarOpen}
-          aria-controls="admin-mobile-sidebar"
-          aria-label={sidebarOpen ? 'Close admin menu' : 'Open admin menu'}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A]"
-        >
-          {sidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-pressed={isDark}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A] dark:border-slate-700/80 dark:text-cyan-300"
+          >
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen((prev) => !prev)}
+            aria-expanded={sidebarOpen}
+            aria-controls="admin-mobile-sidebar"
+            aria-label={sidebarOpen ? 'Close admin menu' : 'Open admin menu'}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A] dark:border-slate-700/80 dark:text-slate-100"
+          >
+            {sidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </div>
 
       {sidebarOpen && (
         <div
           id="admin-mobile-sidebar"
-          className="border-b border-[#E2E8F0] bg-white lg:hidden"
+          className="border-b border-[#E2E8F0] bg-white dark:border-slate-800 dark:bg-[#090E1A] lg:hidden"
         >
           {renderNavLinks(() => setSidebarOpen(false))}
-          <div className="flex items-center justify-between border-t border-[#E2E8F0] px-4 py-3">
+          <div className="flex items-center justify-between border-t border-[#E2E8F0] px-4 py-3 dark:border-slate-800">
             <Link
               to="/"
               onClick={() => setSidebarOpen(false)}
-              className="text-xs font-medium text-[#2563EB]"
+              className="text-xs font-medium text-[#2563EB] dark:text-cyan-300"
             >
               View Public Site
             </Link>
@@ -145,7 +178,7 @@ export default function AdminLayout() {
               type="button"
               disabled={loggingOut}
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-red-600"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-rose-400"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Logout

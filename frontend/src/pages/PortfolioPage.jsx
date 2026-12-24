@@ -62,10 +62,10 @@ export default function PortfolioPage() {
   const featuredCount = data.projects.filter((p) => p.is_featured).length;
 
   return (
-    <div className="relative min-h-screen overflow-x-clip text-[#0F172A]">
+    <div className="relative min-h-screen overflow-x-clip text-[#0F172A] transition-colors dark:text-[#F8FAFC]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white dark:focus:bg-cyan-500 dark:focus:text-slate-950"
       >
         Skip to main content
       </a>
@@ -77,7 +77,7 @@ export default function PortfolioPage() {
           <div className="mx-auto mt-4 max-w-6xl px-4 sm:px-6 lg:px-8">
             <div
               role="alert"
-              className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+              className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-200"
             >
               Unable to reach the backend API ({loadError}). Start the FastAPI server to load live
               skills, projects, certifications, and resume data.

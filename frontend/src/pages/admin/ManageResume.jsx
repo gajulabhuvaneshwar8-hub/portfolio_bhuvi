@@ -80,29 +80,29 @@ export default function ManageResume() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A]">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-white">
           Manage Resume
         </h1>
-        <p className="mt-1 text-sm text-[#64748B]">
+        <p className="mt-1 text-sm text-[#64748B] dark:text-slate-400">
           Upload, replace, or remove your public PDF resume. Only PDF files up to 10 MB are accepted.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5">
+      <div className="lab-card rounded-2xl p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5 dark:border-slate-800">
           <div className="flex items-center gap-3.5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#EFF6FF] text-[#2563EB]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#EFF6FF] text-[#2563EB] dark:border-cyan-400/25 dark:bg-cyan-500/10 dark:text-cyan-300">
               <FileText className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="text-base font-semibold text-[#0F172A]">
+              <h2 className="text-base font-semibold text-[#0F172A] dark:text-white">
                 {loading
                   ? 'Checking resume…'
                   : resume?.has_file
                     ? resume.original_filename
                     : 'No resume PDF uploaded'}
               </h2>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#64748B] dark:text-slate-400">
                 {resume?.has_file
                   ? `${formatBytes(resume.file_size)} · Updated ${new Date(
                       resume.updated_at
@@ -113,7 +113,7 @@ export default function ManageResume() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white shadow-card transition hover:bg-[#1D4ED8]">
+            <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white shadow-card transition hover:bg-[#1D4ED8] dark:bg-gradient-to-r dark:from-blue-600 dark:to-cyan-500 dark:font-semibold dark:text-slate-950">
               <Upload className="h-4 w-4" aria-hidden="true" />
               {uploading
                 ? 'Uploading…'
@@ -138,7 +138,7 @@ export default function ManageResume() {
                 <a
                   href={resolveMediaUrl('/api/resume/download')}
                   download={resume.original_filename || 'Resume.pdf'}
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   Download
@@ -147,7 +147,7 @@ export default function ManageResume() {
                   href={resolveMediaUrl('/api/resume/view')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
                 >
                   <Eye className="h-4 w-4" aria-hidden="true" />
                   Open
@@ -155,7 +155,7 @@ export default function ManageResume() {
                 <button
                   type="button"
                   onClick={() => setConfirmRemove(true)}
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm font-medium text-red-600 hover:border-red-200 hover:bg-red-50"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm font-medium text-red-600 hover:border-red-200 hover:bg-red-50 dark:border-slate-700/80 dark:text-rose-400 dark:hover:border-rose-500/40 dark:hover:bg-rose-500/10"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                   Remove

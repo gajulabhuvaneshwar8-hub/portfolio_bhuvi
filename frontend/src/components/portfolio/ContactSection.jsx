@@ -53,7 +53,6 @@ export default function ContactSection({ profile }) {
     const nextValue = e.target.value;
     setForm((prev) => ({ ...prev, [field]: nextValue }));
     setSubmittedSuccess(false);
-    // Clear existing errors as the user fixes them (per Modern Web Guidance)
     if (errors[field]) {
       const nextErr = validateField(field, nextValue);
       setErrors((prev) => ({ ...prev, [field]: nextErr }));
@@ -113,8 +112,14 @@ export default function ContactSection({ profile }) {
     }
   };
 
+  const inputClasses =
+    'min-h-[44px] w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-cyan-400';
+
   return (
-    <section id="contact" className="border-t border-[#E2E8F0] py-20 sm:py-24">
+    <section
+      id="contact"
+      className="border-t border-[#E2E8F0] py-20 transition-colors dark:border-slate-800/80 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -128,14 +133,14 @@ export default function ContactSection({ profile }) {
               {profile?.email && (
                 <a
                   href={`mailto:${profile.email}`}
-                  className="flex items-center gap-3.5 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-card transition hover:border-[#CBD5E1]"
+                  className="lab-card flex items-center gap-3.5 rounded-xl p-4 transition hover:border-blue-300 dark:hover:border-cyan-400/40"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#2563EB]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] text-[#2563EB] dark:border-cyan-400/25 dark:bg-cyan-500/10 dark:text-cyan-300">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#64748B]">Email</p>
-                    <p className="truncate text-sm font-semibold text-[#0F172A]">
+                    <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">Email</p>
+                    <p className="truncate text-sm font-semibold text-[#0F172A] dark:text-white">
                       {profile.email}
                     </p>
                   </div>
@@ -147,14 +152,16 @@ export default function ContactSection({ profile }) {
                   href={profile.linkedin_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-card transition hover:border-[#CBD5E1]"
+                  className="lab-card flex items-center gap-3.5 rounded-xl p-4 transition hover:border-blue-300 dark:hover:border-cyan-400/40"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#2563EB]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] text-[#2563EB] dark:border-cyan-400/25 dark:bg-cyan-500/10 dark:text-cyan-300">
                     <Linkedin className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#64748B]">LinkedIn</p>
-                    <p className="truncate text-sm font-semibold text-[#0F172A]">
+                    <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
+                      LinkedIn
+                    </p>
+                    <p className="truncate text-sm font-semibold text-[#0F172A] dark:text-white">
                       {profile.linkedin_url}
                     </p>
                   </div>
@@ -166,14 +173,16 @@ export default function ContactSection({ profile }) {
                   href={profile.github_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-card transition hover:border-[#CBD5E1]"
+                  className="lab-card flex items-center gap-3.5 rounded-xl p-4 transition hover:border-blue-300 dark:hover:border-cyan-400/40"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
                     <Github className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#64748B]">GitHub</p>
-                    <p className="truncate text-sm font-semibold text-[#0F172A]">
+                    <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
+                      GitHub
+                    </p>
+                    <p className="truncate text-sm font-semibold text-[#0F172A] dark:text-white">
                       {profile.github_url}
                     </p>
                   </div>
@@ -181,7 +190,7 @@ export default function ContactSection({ profile }) {
               )}
 
               {!profile?.email && !profile?.linkedin_url && !profile?.github_url && (
-                <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 text-sm text-[#64748B] shadow-card">
+                <div className="lab-card rounded-xl p-4 text-sm text-[#64748B] dark:text-slate-400">
                   Use the contact form to send a direct message, or link Email, GitHub, and
                   LinkedIn profiles from the Admin Dashboard.
                 </div>
@@ -194,15 +203,15 @@ export default function ContactSection({ profile }) {
               noValidate
               onSubmit={handleSubmit}
               aria-label="Contact form"
-              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-card sm:p-8"
+              className="lab-card rounded-2xl p-6 sm:p-8"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-sm font-medium text-[#0F172A]"
+                    className="mb-1.5 block text-sm font-medium text-[#0F172A] dark:text-slate-200"
                   >
-                    Name <span className="text-red-600" aria-hidden="true">*</span>
+                    Name <span className="text-red-600 dark:text-rose-400" aria-hidden="true">*</span>
                   </label>
                   <input
                     ref={nameRef}
@@ -217,11 +226,11 @@ export default function ContactSection({ profile }) {
                     onBlur={handleBlur('name')}
                     aria-invalid={Boolean(touched.name && errors.name)}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                    className="min-h-[44px] w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+                    className={inputClasses}
                     placeholder="Your full name"
                   />
                   {touched.name && errors.name && (
-                    <p id="contact-name-error" className="mt-1.5 text-xs text-red-600">
+                    <p id="contact-name-error" className="mt-1.5 text-xs text-red-600 dark:text-rose-400">
                       {errors.name}
                     </p>
                   )}
@@ -230,9 +239,9 @@ export default function ContactSection({ profile }) {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-sm font-medium text-[#0F172A]"
+                    className="mb-1.5 block text-sm font-medium text-[#0F172A] dark:text-slate-200"
                   >
-                    Email <span className="text-red-600" aria-hidden="true">*</span>
+                    Email <span className="text-red-600 dark:text-rose-400" aria-hidden="true">*</span>
                   </label>
                   <input
                     ref={emailRef}
@@ -248,11 +257,11 @@ export default function ContactSection({ profile }) {
                     onBlur={handleBlur('email')}
                     aria-invalid={Boolean(touched.email && errors.email)}
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                    className="min-h-[44px] w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+                    className={inputClasses}
                     placeholder="you@example.com"
                   />
                   {touched.email && errors.email && (
-                    <p id="contact-email-error" className="mt-1.5 text-xs text-red-600">
+                    <p id="contact-email-error" className="mt-1.5 text-xs text-red-600 dark:text-rose-400">
                       {errors.email}
                     </p>
                   )}
@@ -262,9 +271,9 @@ export default function ContactSection({ profile }) {
               <div className="mt-5">
                 <label
                   htmlFor="contact-subject"
-                  className="mb-1.5 block text-sm font-medium text-[#0F172A]"
+                  className="mb-1.5 block text-sm font-medium text-[#0F172A] dark:text-slate-200"
                 >
-                  Subject <span className="text-red-600" aria-hidden="true">*</span>
+                  Subject <span className="text-red-600 dark:text-rose-400" aria-hidden="true">*</span>
                 </label>
                 <input
                   ref={subjectRef}
@@ -278,11 +287,11 @@ export default function ContactSection({ profile }) {
                   onBlur={handleBlur('subject')}
                   aria-invalid={Boolean(touched.subject && errors.subject)}
                   aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-                  className="min-h-[44px] w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+                  className={inputClasses}
                   placeholder="Internship opportunity / Project inquiry"
                 />
                 {touched.subject && errors.subject && (
-                  <p id="contact-subject-error" className="mt-1.5 text-xs text-red-600">
+                  <p id="contact-subject-error" className="mt-1.5 text-xs text-red-600 dark:text-rose-400">
                     {errors.subject}
                   </p>
                 )}
@@ -291,9 +300,9 @@ export default function ContactSection({ profile }) {
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-sm font-medium text-[#0F172A]"
+                  className="mb-1.5 block text-sm font-medium text-[#0F172A] dark:text-slate-200"
                 >
-                  Message <span className="text-red-600" aria-hidden="true">*</span>
+                  Message <span className="text-red-600 dark:text-rose-400" aria-hidden="true">*</span>
                 </label>
                 <textarea
                   ref={messageRef}
@@ -306,11 +315,11 @@ export default function ContactSection({ profile }) {
                   onBlur={handleBlur('message')}
                   aria-invalid={Boolean(touched.message && errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                  className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-cyan-400"
                   placeholder="Share details about your role, project, or collaboration idea…"
                 />
                 {touched.message && errors.message && (
-                  <p id="contact-message-error" className="mt-1.5 text-xs text-red-600">
+                  <p id="contact-message-error" className="mt-1.5 text-xs text-red-600 dark:text-rose-400">
                     {errors.message}
                   </p>
                 )}
@@ -319,7 +328,7 @@ export default function ContactSection({ profile }) {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <div aria-live="polite" className="text-sm">
                   {submittedSuccess && (
-                    <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300">
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       Your message has been delivered.
                     </span>
@@ -329,7 +338,7 @@ export default function ContactSection({ profile }) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-medium text-white shadow-card transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-medium text-white shadow-card transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-gradient-to-r dark:from-blue-600 dark:to-cyan-500 dark:font-semibold dark:text-slate-950 dark:shadow-lab-glow dark:hover:brightness-110"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   {submitting ? 'Sending…' : 'Send Message'}

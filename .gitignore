@@ -23,3 +23,6 @@ backend/portfolio.db
 
 # SQLite database files
 *.sqlite*
+# SQLite temporary files
+*.db-shm
+*.db-wal

@@ -117,29 +117,31 @@ export default function ManageProfile() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-sm text-[#64748B]">
+      <div className="lab-card rounded-2xl p-6 text-sm text-[#64748B] dark:text-slate-400">
         Loading profile settings…
       </div>
     );
   }
 
   const resolvedAvatar = resolveMediaUrl(avatarUrl);
+  const inputClass =
+    'min-h-[42px] w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/75 dark:text-slate-100 dark:focus:border-cyan-400';
 
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A]">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-white">
           Manage Profile
         </h1>
-        <p className="mt-1 text-sm text-[#64748B]">
+        <p className="mt-1 text-sm text-[#64748B] dark:text-slate-400">
           Update your headline, bio, contact links, and profile portrait displayed on the public site.
         </p>
       </div>
 
       {/* Avatar Card */}
-      <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-card">
+      <div className="lab-card flex flex-wrap items-center justify-between gap-6 rounded-2xl p-6">
         <div className="flex items-center gap-4">
-          <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#2563EB]">
+          <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#2563EB] dark:border-slate-700 dark:bg-slate-900 dark:text-cyan-300">
             {resolvedAvatar ? (
               <img
                 src={resolvedAvatar}
@@ -151,16 +153,16 @@ export default function ManageProfile() {
             )}
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-[#0F172A]">Profile Photo</h2>
-            <p className="mt-0.5 text-xs text-[#64748B]">
+            <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">Profile Photo</h2>
+            <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
               PNG, JPG, or WEBP up to 5 MB.
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]">
-            <ImagePlus className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+          <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC] dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
+            <ImagePlus className="h-4 w-4 text-[#2563EB] dark:text-cyan-400" aria-hidden="true" />
             {uploadingAvatar ? 'Uploading…' : resolvedAvatar ? 'Replace Photo' : 'Upload Photo'}
             <input
               type="file"
@@ -180,7 +182,7 @@ export default function ManageProfile() {
               type="button"
               disabled={uploadingAvatar}
               onClick={handleAvatarRemove}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-xs font-medium text-red-600 hover:border-red-200 hover:bg-red-50"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-xs font-medium text-red-600 hover:border-red-200 hover:bg-red-50 dark:border-slate-700/80 dark:text-rose-400 dark:hover:border-rose-500/40 dark:hover:bg-rose-500/10"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               Remove
@@ -192,11 +194,11 @@ export default function ManageProfile() {
       {/* Profile Form */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-card"
+        className="lab-card rounded-2xl p-6"
       >
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="prof-name" className="mb-1.5 block text-xs font-medium text-[#0F172A]">
+            <label htmlFor="prof-name" className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200">
               Full Name *
             </label>
             <input
@@ -205,12 +207,12 @@ export default function ManageProfile() {
               required
               value={form.full_name}
               onChange={(e) => setForm((p) => ({ ...p, full_name: e.target.value }))}
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="prof-title" className="mb-1.5 block text-xs font-medium text-[#0F172A]">
+            <label htmlFor="prof-title" className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200">
               Headline / Title *
             </label>
             <input
@@ -219,14 +221,14 @@ export default function ManageProfile() {
               required
               value={form.title}
               onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
             <label
               htmlFor="prof-availability"
-              className="mb-1.5 block text-xs font-medium text-[#0F172A]"
+              className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200"
             >
               Availability Badge *
             </label>
@@ -236,14 +238,14 @@ export default function ManageProfile() {
               required
               value={form.availability}
               onChange={(e) => setForm((p) => ({ ...p, availability: e.target.value }))}
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
             <label
               htmlFor="prof-location"
-              className="mb-1.5 block text-xs font-medium text-[#0F172A]"
+              className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200"
             >
               Location
             </label>
@@ -252,12 +254,12 @@ export default function ManageProfile() {
               type="text"
               value={form.location}
               onChange={(e) => setForm((p) => ({ ...p, location: e.target.value }))}
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="prof-email" className="mb-1.5 block text-xs font-medium text-[#0F172A]">
+            <label htmlFor="prof-email" className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200">
               Public Contact Email
             </label>
             <input
@@ -266,12 +268,12 @@ export default function ManageProfile() {
               value={form.email}
               onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
               placeholder="name@example.com"
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="prof-github" className="mb-1.5 block text-xs font-medium text-[#0F172A]">
+            <label htmlFor="prof-github" className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200">
               GitHub URL
             </label>
             <input
@@ -280,14 +282,14 @@ export default function ManageProfile() {
               value={form.github_url}
               onChange={(e) => setForm((p) => ({ ...p, github_url: e.target.value }))}
               placeholder="https://github.com/..."
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div className="sm:col-span-2">
             <label
               htmlFor="prof-linkedin"
-              className="mb-1.5 block text-xs font-medium text-[#0F172A]"
+              className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200"
             >
               LinkedIn URL
             </label>
@@ -297,12 +299,12 @@ export default function ManageProfile() {
               value={form.linkedin_url}
               onChange={(e) => setForm((p) => ({ ...p, linkedin_url: e.target.value }))}
               placeholder="https://www.linkedin.com/in/..."
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="prof-intro" className="mb-1.5 block text-xs font-medium text-[#0F172A]">
+            <label htmlFor="prof-intro" className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200">
               Hero Introduction *
             </label>
             <textarea
@@ -312,12 +314,12 @@ export default function ManageProfile() {
               minLength={10}
               value={form.hero_intro}
               onChange={(e) => setForm((p) => ({ ...p, hero_intro: e.target.value }))}
-              className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/75 dark:text-slate-100 dark:focus:border-cyan-400"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="prof-bio" className="mb-1.5 block text-xs font-medium text-[#0F172A]">
+            <label htmlFor="prof-bio" className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200">
               About Me Bio *
             </label>
             <textarea
@@ -327,7 +329,7 @@ export default function ManageProfile() {
               minLength={10}
               value={form.about_bio}
               onChange={(e) => setForm((p) => ({ ...p, about_bio: e.target.value }))}
-              className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/75 dark:text-slate-100 dark:focus:border-cyan-400"
             />
           </div>
         </div>
@@ -336,7 +338,7 @@ export default function ManageProfile() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2 text-sm font-medium text-white shadow-card transition hover:bg-[#1D4ED8] disabled:opacity-60"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2 text-sm font-medium text-white shadow-card transition hover:bg-[#1D4ED8] disabled:opacity-60 dark:bg-gradient-to-r dark:from-blue-600 dark:to-cyan-500 dark:font-semibold dark:text-slate-950"
           >
             <Save className="h-4 w-4" aria-hidden="true" />
             {saving ? 'Saving…' : 'Save Profile'}

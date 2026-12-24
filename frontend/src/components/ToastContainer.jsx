@@ -37,23 +37,38 @@ export function ToastProvider({ children }) {
           const styles =
             toast.type === 'success'
               ? {
-                  border: 'border-emerald-200',
-                  icon: <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />,
+                  border: 'border-emerald-200 dark:border-emerald-500/35',
+                  icon: (
+                    <CheckCircle2
+                      className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                      aria-hidden="true"
+                    />
+                  ),
                 }
               : toast.type === 'error'
                 ? {
-                    border: 'border-red-200',
-                    icon: <AlertCircle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />,
+                    border: 'border-red-200 dark:border-rose-500/35',
+                    icon: (
+                      <AlertCircle
+                        className="h-4 w-4 shrink-0 text-red-600 dark:text-rose-400"
+                        aria-hidden="true"
+                      />
+                    ),
                   }
                 : {
-                    border: 'border-[#E2E8F0]',
-                    icon: <Info className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />,
+                    border: 'border-[#E2E8F0] dark:border-cyan-400/30',
+                    icon: (
+                      <Info
+                        className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-cyan-400"
+                        aria-hidden="true"
+                      />
+                    ),
                   };
 
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border ${styles.border} bg-white px-4 py-3 text-sm text-[#0F172A] shadow-card-hover`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-xl border ${styles.border} bg-white/95 px-4 py-3 text-sm text-[#0F172A] shadow-card-hover backdrop-blur-md dark:bg-slate-900/90 dark:text-slate-100`}
             >
               <div className="mt-0.5">{styles.icon}</div>
               <p className="flex-1 leading-snug">{toast.message}</p>
@@ -61,7 +76,7 @@ export function ToastProvider({ children }) {
                 type="button"
                 onClick={() => dismissToast(toast.id)}
                 aria-label="Dismiss notification"
-                className="rounded-md p-1 text-[#64748B] transition hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                className="rounded-md p-1 text-[#64748B] transition hover:bg-[#F1F5F9] hover:text-[#0F172A] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

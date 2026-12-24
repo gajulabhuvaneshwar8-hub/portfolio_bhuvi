@@ -7,10 +7,10 @@ export default function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC]">
-        <div className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-5 py-3.5 text-sm text-[#64748B] shadow-card">
+      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] dark:bg-[#050816]">
+        <div className="lab-card flex items-center gap-3 rounded-xl px-5 py-3.5 text-sm text-[#64748B] dark:text-slate-300">
           <span
-            className="h-4 w-4 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#2563EB]"
+            className="h-4 w-4 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#2563EB] dark:border-slate-700 dark:border-t-cyan-400"
             aria-hidden="true"
           />
           Verifying admin session…

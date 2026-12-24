@@ -147,10 +147,10 @@ export default function ManageSkills() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A]">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-white">
           Manage Skills
         </h1>
-        <p className="mt-1 text-sm text-[#64748B]">
+        <p className="mt-1 text-sm text-[#64748B] dark:text-slate-400">
           Add, categorize, reorder, enable/disable, or remove skills displayed on your portfolio.
         </p>
       </div>
@@ -158,17 +158,17 @@ export default function ManageSkills() {
       {/* Add / Edit Skill Form */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-card"
+        className="lab-card rounded-2xl p-6"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
-          <h2 className="text-base font-semibold text-[#0F172A]">
+        <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 dark:border-slate-800">
+          <h2 className="text-base font-semibold text-[#0F172A] dark:text-white">
             {editingId ? 'Edit Skill' : 'Add New Skill'}
           </h2>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-[#64748B] hover:text-[#0F172A]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-[#64748B] hover:text-[#0F172A] dark:border-slate-700 dark:text-slate-400 dark:hover:text-white"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
               Cancel edit
@@ -178,7 +178,7 @@ export default function ManageSkills() {
 
         <div className="mt-5 grid gap-4 sm:grid-cols-12">
           <div className="sm:col-span-4">
-            <label htmlFor="skill-name" className="mb-1.5 block text-xs font-medium text-[#0F172A]">
+            <label htmlFor="skill-name" className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200">
               Skill Name *
             </label>
             <input
@@ -189,14 +189,14 @@ export default function ManageSkills() {
               value={form.name}
               onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
               placeholder="e.g. PyTorch"
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/75 dark:text-slate-100 dark:focus:border-cyan-400"
             />
           </div>
 
           <div className="sm:col-span-4">
             <label
               htmlFor="skill-category"
-              className="mb-1.5 block text-xs font-medium text-[#0F172A]"
+              className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200"
             >
               Category *
             </label>
@@ -204,7 +204,7 @@ export default function ManageSkills() {
               id="skill-category"
               value={form.category}
               onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/75 dark:text-slate-100 dark:focus:border-cyan-400"
             >
               {SKILL_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -217,7 +217,7 @@ export default function ManageSkills() {
           <div className="sm:col-span-2">
             <label
               htmlFor="skill-order"
-              className="mb-1.5 block text-xs font-medium text-[#0F172A]"
+              className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200"
             >
               Display Order
             </label>
@@ -228,17 +228,17 @@ export default function ManageSkills() {
               max={10000}
               value={form.display_order}
               onChange={(e) => setForm((p) => ({ ...p, display_order: e.target.value }))}
-              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className="min-h-[42px] w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none dark:border-slate-700/80 dark:bg-slate-950/75 dark:text-slate-100 dark:focus:border-cyan-400"
             />
           </div>
 
           <div className="flex items-end sm:col-span-2">
-            <label className="flex min-h-[42px] w-full cursor-pointer items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-sm font-medium text-[#0F172A]">
+            <label className="flex min-h-[42px] w-full cursor-pointer items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-sm font-medium text-[#0F172A] dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-200">
               <input
                 type="checkbox"
                 checked={form.is_enabled}
                 onChange={(e) => setForm((p) => ({ ...p, is_enabled: e.target.checked }))}
-                className="h-4 w-4 accent-[#2563EB]"
+                className="h-4 w-4 accent-[#2563EB] dark:accent-cyan-400"
               />
               Enabled
             </label>
@@ -249,7 +249,7 @@ export default function ManageSkills() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white shadow-card transition hover:bg-[#1D4ED8] disabled:opacity-60"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white shadow-card transition hover:bg-[#1D4ED8] disabled:opacity-60 dark:bg-gradient-to-r dark:from-blue-600 dark:to-cyan-500 dark:font-semibold dark:text-slate-950"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             {saving ? 'Saving…' : editingId ? 'Update Skill' : 'Add Skill'}
@@ -258,21 +258,21 @@ export default function ManageSkills() {
       </form>
 
       {/* Skills Table */}
-      <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-card">
-        <div className="border-b border-[#E2E8F0] px-6 py-4">
-          <h2 className="text-base font-semibold text-[#0F172A]">
+      <div className="lab-card overflow-hidden rounded-2xl">
+        <div className="border-b border-[#E2E8F0] px-6 py-4 dark:border-slate-800">
+          <h2 className="text-base font-semibold text-[#0F172A] dark:text-white">
             All Skills ({skills.length})
           </h2>
         </div>
 
         {loading ? (
-          <div className="p-6 text-sm text-[#64748B]">Loading skills…</div>
+          <div className="p-6 text-sm text-[#64748B] dark:text-slate-400">Loading skills…</div>
         ) : skills.length === 0 ? (
-          <div className="p-8 text-center text-sm text-[#64748B]">No skills configured yet.</div>
+          <div className="p-8 text-center text-sm text-[#64748B] dark:text-slate-400">No skills configured yet.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium uppercase tracking-wider text-[#64748B]">
+              <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium uppercase tracking-wider text-[#64748B] dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400">
                 <tr>
                   <th className="px-6 py-3">Skill</th>
                   <th className="px-6 py-3">Category</th>
@@ -281,20 +281,20 @@ export default function ManageSkills() {
                   <th className="px-6 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
+              <tbody className="divide-y divide-[#E2E8F0] dark:divide-slate-800">
                 {skills.map((skill) => (
-                  <tr key={skill.id} className="hover:bg-[#F8FAFC]/70">
-                    <td className="px-6 py-3.5 font-medium text-[#0F172A]">{skill.name}</td>
-                    <td className="px-6 py-3.5 text-[#64748B]">{skill.category}</td>
-                    <td className="px-6 py-3.5 font-mono text-xs text-[#64748B]">
+                  <tr key={skill.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-slate-800/40">
+                    <td className="px-6 py-3.5 font-medium text-[#0F172A] dark:text-white">{skill.name}</td>
+                    <td className="px-6 py-3.5 text-[#64748B] dark:text-slate-400">{skill.category}</td>
+                    <td className="px-6 py-3.5 font-mono text-xs text-[#64748B] dark:text-slate-400">
                       {skill.display_order}
                     </td>
                     <td className="px-6 py-3.5">
                       <span
                         className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
                           skill.is_enabled
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-slate-100 text-[#64748B]'
+                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+                            : 'bg-slate-100 text-[#64748B] dark:bg-slate-800 dark:text-slate-400'
                         }`}
                       >
                         {skill.is_enabled ? 'Enabled' : 'Disabled'}
@@ -306,7 +306,7 @@ export default function ManageSkills() {
                           type="button"
                           onClick={() => handleToggleEnabled(skill)}
                           title={skill.is_enabled ? 'Disable skill' : 'Enable skill'}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:bg-[#F8FAFC]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:bg-[#F8FAFC] dark:border-slate-700/80 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
                           <Power className="h-3.5 w-3.5" aria-hidden="true" />
                           {skill.is_enabled ? 'Disable' : 'Enable'}
@@ -314,7 +314,7 @@ export default function ManageSkills() {
                         <button
                           type="button"
                           onClick={() => startEdit(skill)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:bg-[#F8FAFC]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:bg-[#F8FAFC] dark:border-slate-700/80 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                           Edit
@@ -322,7 +322,7 @@ export default function ManageSkills() {
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(skill)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:border-red-200 hover:bg-red-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:border-red-200 hover:bg-red-50 dark:border-slate-700/80 dark:text-rose-400 dark:hover:border-rose-500/40 dark:hover:bg-rose-500/10"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           Delete
