@@ -15,6 +15,7 @@ __pycache__/
 *.log
 uploads/
 backend/uploads/
+backend/backups/
 backend/portfolio.db
 .pytest_cache/
 # All environment files

@@ -1,3 +1,4 @@
+import os
 import secrets
 from functools import lru_cache
 from pathlib import Path
@@ -32,8 +33,13 @@ class Settings(BaseSettings):
     COOKIE_SAMESITE: str = "lax"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 720
 
-    MAX_IMAGE_BYTES: int = 5 * 1024 * 1024
-    MAX_RESUME_BYTES: int = 10 * 1024 * 1024
+    MAX_IMAGE_BYTES: int = 4 * 1024 * 1024
+    MAX_RESUME_BYTES: int = 4 * 1024 * 1024
+
+    # Optional Supabase Storage configuration (server-side only, required for persistent uploads on Vercel)
+    SUPABASE_URL: str = ""
+    SUPABASE_SERVICE_ROLE_KEY: str = ""
+    SUPABASE_STORAGE_BUCKET: str = "portfolio-media"
 
     @field_validator("COOKIE_SAMESITE")
     @classmethod
@@ -44,14 +50,45 @@ class Settings(BaseSettings):
         return normalized
 
     @property
+    def is_vercel(self) -> bool:
+        return bool(os.environ.get("VERCEL"))
+
+    @property
+    def use_supabase_storage(self) -> bool:
+        return bool(self.SUPABASE_URL.strip() and self.SUPABASE_SERVICE_ROLE_KEY.strip())
+
+    @property
+    def supabase_base_url(self) -> str:
+        return self.SUPABASE_URL.strip().rstrip("/")
+
+    @property
     def cors_origins_list(self) -> List[str]:
-        return [o.strip().rstrip("/") for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        origins = [o.strip().rstrip("/") for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        if self.is_vercel:
+            for env_key in ("VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_URL"):
+                host = os.environ.get(env_key, "").strip().rstrip("/")
+                if host and not host.startswith(("http://", "https://")):
+                    candidate = f"https://{host}"
+                    if candidate not in origins:
+                        origins.append(candidate)
+            # Strip local dev defaults on Vercel when Vercel hostnames are available
+            if any(o.startswith("https://") for o in origins):
+                origins = [
+                    o
+                    for o in origins
+                    if not o.startswith(("http://localhost", "http://127.0.0.1"))
+                ]
+        return origins
 
     @property
     def upload_path(self) -> Path:
         p = Path(self.UPLOAD_DIR)
         if not p.is_absolute():
             p = (BASE_DIR / p).resolve()
+        if self.is_vercel and (
+            p == (BASE_DIR / "uploads").resolve() or BASE_DIR.resolve() in p.parents
+        ):
+            return Path("/tmp/uploads")
         return p
 
     @property

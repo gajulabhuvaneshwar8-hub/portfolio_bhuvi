@@ -80,8 +80,8 @@ export default function ManageProfile() {
       showToast('Profile image must be PNG, JPG, or WEBP.', 'error');
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      showToast('Profile image must be 5 MB or smaller.', 'error');
+    if (file.size > 4 * 1024 * 1024) {
+      showToast('Profile image must be 4 MB or smaller.', 'error');
       return;
     }
 
@@ -155,7 +155,7 @@ export default function ManageProfile() {
           <div>
             <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">Profile Photo</h2>
             <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
-              PNG, JPG, or WEBP up to 5 MB.
+              PNG, JPG, or WEBP up to 4 MB.
             </p>
           </div>
         </div>

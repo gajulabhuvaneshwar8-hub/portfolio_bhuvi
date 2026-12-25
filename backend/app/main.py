@@ -35,7 +35,8 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     settings.validate_production_settings()
-    ensure_upload_dirs(settings)
+    if not settings.use_supabase_storage:
+        ensure_upload_dirs(settings)
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
@@ -62,8 +63,9 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 
-ensure_upload_dirs(settings)
-app.mount("/uploads", StaticFiles(directory=str(settings.upload_path)), name="uploads")
+if not settings.use_supabase_storage:
+    ensure_upload_dirs(settings)
+    app.mount("/uploads", StaticFiles(directory=str(settings.upload_path)), name="uploads")
 
 app.include_router(auth.router)
 app.include_router(portfolio.router)

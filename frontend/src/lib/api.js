@@ -9,13 +9,7 @@ function assertProductionApiConfig() {
   if (typeof window === 'undefined' || !import.meta.env.PROD) return;
   if (isLocalHostname(window.location.hostname)) return;
 
-  if (!API_BASE) {
-    throw new ApiError(
-      'Backend API URL (VITE_API_URL) is not configured for this production deployment.',
-      503
-    );
-  }
-  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(API_BASE)) {
+  if (API_BASE && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(API_BASE)) {
     throw new ApiError(
       'Invalid production configuration: VITE_API_URL must point to your public HTTPS backend.',
       503

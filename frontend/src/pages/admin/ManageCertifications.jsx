@@ -77,8 +77,8 @@ export default function ManageCertifications() {
       showToast('Certificate image must be PNG, JPG, or WEBP.', 'error');
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      showToast('Certificate image must be 5 MB or smaller.', 'error');
+    if (file.size > 4 * 1024 * 1024) {
+      showToast('Certificate image must be 4 MB or smaller.', 'error');
       return;
     }
     const fd = new FormData();
@@ -297,7 +297,7 @@ export default function ManageCertifications() {
 
           <div className="sm:col-span-12">
             <label htmlFor="cert-img" className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200">
-              Certificate Image (PNG, JPG, WEBP · max 5 MB)
+              Certificate Image (PNG, JPG, WEBP · max 4 MB)
             </label>
             <input
               ref={fileInputRef}

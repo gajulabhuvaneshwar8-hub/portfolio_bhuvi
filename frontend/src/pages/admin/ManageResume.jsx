@@ -41,8 +41,8 @@ export default function ManageResume() {
       showToast('Invalid file type. Only PDF (.pdf) files are allowed.', 'error');
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
-      showToast('Resume PDF exceeds the 10 MB maximum file size.', 'error');
+    if (file.size > 4 * 1024 * 1024) {
+      showToast('Resume PDF exceeds the 4 MB maximum file size.', 'error');
       return;
     }
 
@@ -84,7 +84,7 @@ export default function ManageResume() {
           Manage Resume
         </h1>
         <p className="mt-1 text-sm text-[#64748B] dark:text-slate-400">
-          Upload, replace, or remove your public PDF resume. Only PDF files up to 10 MB are accepted.
+          Upload, replace, or remove your public PDF resume. Only PDF files up to 4 MB are accepted.
         </p>
       </div>
 

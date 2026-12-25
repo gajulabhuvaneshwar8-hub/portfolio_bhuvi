@@ -1,6 +1,8 @@
 import re
+from urllib.parse import quote
+
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
@@ -8,7 +10,7 @@ from app.database import get_db
 from app.models import AdminUser, ResumeInfo
 from app.schemas import ResumeOut
 from app.security import get_current_admin
-from app.storage import delete_resume_file, save_resume_pdf
+from app.storage import delete_resume_file, is_remote_url, save_resume_pdf
 
 router = APIRouter(prefix="/api/resume", tags=["Resume"])
 
@@ -17,12 +19,15 @@ def _get_resume_record(db: Session) -> ResumeInfo | None:
     return db.query(ResumeInfo).first()
 
 
-def _resolve_resume_path(resume: ResumeInfo | None, settings: Settings):
+def _resolve_resume_location(resume: ResumeInfo | None, settings: Settings):
     if not resume or not resume.stored_filename:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="No resume PDF has been uploaded yet.",
         )
+    if is_remote_url(resume.stored_filename):
+        return resume.stored_filename
+
     file_path = (settings.upload_path / "resume" / resume.stored_filename).resolve()
     if not file_path.is_file():
         raise HTTPException(
@@ -62,10 +67,16 @@ def download_resume(
     settings: Settings = Depends(get_settings),
 ):
     resume = _get_resume_record(db)
-    file_path = _resolve_resume_path(resume, settings)
+    location = _resolve_resume_location(resume, settings)
     filename = _safe_pdf_filename(resume.original_filename)
+    if isinstance(location, str):
+        sep = "&" if "?" in location else "?"
+        return RedirectResponse(
+            url=f"{location}{sep}download={quote(filename)}",
+            status_code=status.HTTP_307_TEMPORARY_REDIRECT,
+        )
     return FileResponse(
-        path=file_path,
+        path=location,
         media_type="application/pdf",
         filename=filename,
     )
@@ -77,10 +88,15 @@ def view_resume(
     settings: Settings = Depends(get_settings),
 ):
     resume = _get_resume_record(db)
-    file_path = _resolve_resume_path(resume, settings)
+    location = _resolve_resume_location(resume, settings)
     filename = _safe_pdf_filename(resume.original_filename)
+    if isinstance(location, str):
+        return RedirectResponse(
+            url=location,
+            status_code=status.HTTP_307_TEMPORARY_REDIRECT,
+        )
     return FileResponse(
-        path=file_path,
+        path=location,
         media_type="application/pdf",
         headers={"Content-Disposition": f'inline; filename="{filename}"'},
     )

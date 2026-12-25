@@ -124,8 +124,8 @@ export default function ManageProjects() {
     if (!allowedTypes.includes(file.type)) {
       return 'Project image must be PNG, JPG, or WEBP.';
     }
-    if (file.size > 5 * 1024 * 1024) {
-      return 'Project image must be 5 MB or smaller.';
+    if (file.size > 4 * 1024 * 1024) {
+      return 'Project image must be 4 MB or smaller.';
     }
     return '';
   };
@@ -446,7 +446,7 @@ export default function ManageProjects() {
 
           <div className="sm:col-span-12">
             <label htmlFor="proj-image" className="mb-1.5 block text-xs font-medium text-[#0F172A] dark:text-slate-200">
-              Project Cover Image (PNG, JPG, WEBP · max 5 MB)
+              Project Cover Image (PNG, JPG, WEBP · max 4 MB)
             </label>
             <input
               ref={fileInputRef}

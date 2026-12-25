@@ -430,3 +430,141 @@ def test_security_headers_production_guard_and_rate_limit(client: TestClient):
     )
     assert blocked.status_code == 429
     _FAILED_ATTEMPTS.clear()
+
+
+def test_database_engine_supports_supabase_postgres_nullpool_and_sqlite():
+    from sqlalchemy.pool import NullPool
+    from app.database import create_configured_engine, normalize_database_url
+
+    assert normalize_database_url("postgres://user:pass@host:6543/db").startswith(
+        "postgresql+psycopg2://"
+    )
+
+    pg_engine = create_configured_engine(
+        "postgresql://postgres.demo:secret@aws-0-ap-south-1.pooler.supabase.com:6543/postgres"
+    )
+    try:
+        assert isinstance(pg_engine.pool, NullPool)
+        assert pg_engine.url.drivername == "postgresql+psycopg2"
+    finally:
+        pg_engine.dispose()
+
+    # Explicit sslmode in query string and localhost PostgreSQL still use NullPool
+    pg_local = create_configured_engine("postgresql://postgres:secret@localhost:5432/portfolio")
+    try:
+        assert isinstance(pg_local.pool, NullPool)
+    finally:
+        pg_local.dispose()
+
+    sqlite_engine = create_configured_engine("sqlite:///:memory:")
+    try:
+        assert not isinstance(sqlite_engine.pool, NullPool)
+    finally:
+        sqlite_engine.dispose()
+
+
+def test_vercel_entrypoint_and_vercel_settings(monkeypatch):
+    import sys
+    from pathlib import Path
+    from app.config import Settings
+
+    repo_root = Path(__file__).resolve().parents[2]
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+
+    from api.index import app as vercel_app
+
+    vc = TestClient(vercel_app)
+    assert vc.get("/api/health").status_code == 200
+    assert vc.get("/api/portfolio").status_code == 200
+
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("VERCEL_URL", "portfolio-preview.vercel.app")
+    monkeypatch.delenv("UPLOAD_DIR", raising=False)
+    s = Settings(
+        ENVIRONMENT="production",
+        SECRET_KEY="x" * 40,
+        COOKIE_SECURE=True,
+        COOKIE_SAMESITE="lax",
+    )
+    s.validate_production_settings()
+    assert "https://portfolio-preview.vercel.app" in s.cors_origins_list
+    assert s.upload_path == Path("/tmp/uploads")
+    assert s.MAX_IMAGE_BYTES == 4 * 1024 * 1024
+    assert s.MAX_RESUME_BYTES == 4 * 1024 * 1024
+
+
+def test_supabase_storage_upload_redirect_and_delete(client: TestClient, monkeypatch):
+    import httpx
+    from app.config import Settings, get_settings
+
+    recorded = []
+
+    def _handler(request: httpx.Request) -> httpx.Response:
+        recorded.append((request.method, str(request.url)))
+        return httpx.Response(200, json={"Key": "portfolio-media/mock"})
+
+    transport = httpx.MockTransport(_handler)
+    orig_async = httpx.AsyncClient
+    orig_sync = httpx.Client
+
+    monkeypatch.setattr(
+        httpx,
+        "AsyncClient",
+        lambda *args, **kwargs: orig_async(transport=transport, **kwargs),
+    )
+    monkeypatch.setattr(
+        httpx,
+        "Client",
+        lambda *args, **kwargs: orig_sync(transport=transport, **kwargs),
+    )
+
+    supa_settings = Settings(
+        ENVIRONMENT="development",
+        DATABASE_URL=os.environ["DATABASE_URL"],
+        SECRET_KEY=os.environ["SECRET_KEY"],
+        SUPABASE_URL="https://demo.supabase.co",
+        SUPABASE_SERVICE_ROLE_KEY="service-role-test-key",
+        SUPABASE_STORAGE_BUCKET="portfolio-media",
+    )
+    app.dependency_overrides[get_settings] = lambda: supa_settings
+    try:
+        _login_admin(client)
+
+        png_bytes = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
+        av_res = client.post(
+            "/api/profile/avatar",
+            files={"file": ("headshot.png", png_bytes, "image/png")},
+        )
+        assert av_res.status_code == 200
+        avatar_url = av_res.json()["avatar_url"]
+        assert avatar_url.startswith(
+            "https://demo.supabase.co/storage/v1/object/public/portfolio-media/profile/"
+        )
+
+        pdf_bytes = b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n"
+        res_up = client.post(
+            "/api/resume",
+            files={"file": ("Bhuvi_CV.pdf", pdf_bytes, "application/pdf")},
+        )
+        assert res_up.status_code == 200
+        assert res_up.json()["has_file"] is True
+
+        pub = TestClient(app)
+        dl = pub.get("/api/resume/download", follow_redirects=False)
+        assert dl.status_code == 307
+        assert "https://demo.supabase.co/storage/v1/object/public/portfolio-media/resume/" in dl.headers["location"]
+        assert "download=Bhuvi_CV.pdf" in dl.headers["location"]
+
+        vw = pub.get("/api/resume/view", follow_redirects=False)
+        assert vw.status_code == 307
+        assert "https://demo.supabase.co/storage/v1/object/public/portfolio-media/resume/" in vw.headers["location"]
+
+        assert client.delete("/api/resume").status_code == 200
+        assert client.delete("/api/profile/avatar").status_code == 200
+
+        methods = [m for m, _ in recorded]
+        assert methods.count("POST") == 2
+        assert methods.count("DELETE") == 2
+    finally:
+        app.dependency_overrides.clear()
